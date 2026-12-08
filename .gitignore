@@ -1,0 +1,94 @@
+
+# ==========================================
+# WhatsApp Chat Logger (WCL)
+# Git Ignore Configuration
+#
+# Prevents uncompiled messages, authentication sessions, passwords or temporary files uploaded to GitHub during runtime.
+# ==========================================
+
+# === Node.js Dependencies ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# === WhatsApp Authentication ===
+/session/
+/.wwebjs_auth/
+/.wwebjs_cache/
+
+# === Uncompiled WhatsApp Data ===
+/latest.log
+/latest-images/
+/latest-attachments/
+
+# === System and Recovery Data ===
+/system/
+/system-logs/
+/temp/
+/tmp/
+/cache/
+/backups/
+/recovery/
+/queue/
+
+# === Local Configuration ===
+/config.toml
+/config.json
+/users.yml
+
+# === Environment Variables and Secrets ===
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.pfx
+*.p12
+
+# === Compilation Directory Rules ===
+# Ignore everything unless explicitly allowed.
+
+/compilations/**
+
+# Allow official compilation directories.
+!/compilations/complete-compilations/
+!/compilations/EMPTY-compilations/
+!/compilations/RECOVERED-compilations/
+
+# Allow finished ZIP compilations.
+!/compilations/*/*.zip
+
+# Allow Base64-encoded ZIP compilations.
+!/compilations/*/*.zip.b64
+
+# Allow directory placeholders.
+!/compilations/*/.gitkeep
+
+# === Temporary and Incomplete Files ===
+*.tmp
+*.temp
+*.partial
+*.part
+*.lockfile
+
+# === Testing and Development ===
+/coverage/
+/.nyc_output/
+
+# === IDE Settings ===
+.vscode/
+.idea/
+
+# === Windows Files ===
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# === macOS Files ===
+.DS_Store
+
+# === Linux Files ===
+*~
