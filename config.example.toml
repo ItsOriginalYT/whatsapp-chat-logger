@@ -1,0 +1,107 @@
+# WCL v0 — local configuration. Secrets and generated state are never committed.
+# Paths are resolved relative to the project, never the current shell directory.
+[application]
+timezone = "Asia/Kuala_Lumpur"
+
+[console]
+enabled = true
+
+[whatsapp]
+enabled = true
+headless = true
+# Leave empty to use Puppeteer's managed Chrome. An installed Chrome path is optional.
+browser_path = ""
+reconnect_seconds = 30
+
+[logging]
+incoming = true
+outgoing = true
+direct_messages = true
+group_messages = true
+channels = true
+community_announcements = true
+status_updates = true
+unknown_messages = true
+message_events = true
+recover_missed_messages = true
+# Best-effort bounded history scan on every ready event, not a complete backup.
+recovery_messages_per_chat = 100
+recovery_max_chats = 1000
+
+[logging.filter]
+enabled = false
+mode = "blacklist"
+# WhatsApp serialized IDs, such as 60123456789@c.us or ...@g.us.
+contacts = []
+groups = []
+
+[media]
+enabled = true
+# Original files only in this phase. PNG previews arrive with the compiler milestone.
+max_download_mb = 50
+
+[website]
+enabled = true
+host = "0.0.0.0"
+port = 9064
+session_timeout_minutes = 60
+secure_cookie = false
+
+[repository]
+enabled = false
+remote = "origin"
+branch = "default"
+auto_push = false
+retry_interval_seconds = 300
+max_file_mb = 90
+
+[updates]
+enabled = false
+auto_install = false
+interval_seconds = 900
+# A code update changing dependencies is refused unless explicitly allowed.
+install_dependencies = false
+
+[archive]
+enabled = true
+max_uncompressed_mb = 256
+compression_level = 6
+
+[compilation.classification]
+medium = 100
+large = 500
+very_large = 2000
+
+[encoding.base64]
+enabled = false
+
+[encryption]
+enabled = false
+# Keys live under ignored system/keys; old keys remain available for old archives.
+
+[storage_limits]
+enabled = true
+max_storage_mb = 0
+max_compilations = 0
+max_retention_days = 0
+limit_action = "warn"
+protect_unsynced = true
+wblist_sys_enabled = false
+wblist_toggle = true
+wblist_list = []
+
+[media.preview]
+enabled = true
+ffmpeg_path = ""
+
+[notifications.email]
+enabled = false
+host = ""
+port = 587
+secure = false
+username = ""
+password = ""
+from = ""
+recipients = []
+events = ["compilation_failure", "git_failure", "disconnect", "recovery", "crash"]
+throttle_seconds = 900

@@ -63,6 +63,8 @@ pnpm-debug.log*
 
 # Allow Base64-encoded ZIP compilations.
 !/compilations/*/*.zip.b64
+!/compilations/*/*.wclenc
+!/compilations/*/*.wclenc.b64
 
 # Allow directory placeholders.
 !/compilations/*/.gitkeep

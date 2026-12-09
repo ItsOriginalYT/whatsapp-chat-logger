@@ -1,0 +1,31 @@
+{
+  "name": "whatsapp-chat-logger",
+  "version": "0.9.0-beta.1",
+  "private": true,
+  "description": "Persistent, local WhatsApp message logging — WCL v0",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/launcher.js",
+    "setup": "node . --setup",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.js",
+    "test:browser": "node scripts/browser-check.js",
+    "preview": "node scripts/preview.js"
+  },
+  "dependencies": {
+    "@iarna/toml": "2.2.5",
+    "fflate": "0.8.4",
+    "nodemailer": "10.6.4",
+    "qrcode": "1.5.4",
+    "qrcode-terminal": "0.12.0",
+    "sharp": "0.35.6",
+    "whatsapp-web.js": "1.34.8",
+    "yaml": "2.9.1"
+  },
+  "allowScripts": {
+    "puppeteer@24.38.0": true
+  }
+}
